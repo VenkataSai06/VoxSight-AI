@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+tmp_audio/
+.env
+stderr.txt
+stderr_app.txt
+.vscode/
+.idea/
+*.log

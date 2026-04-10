@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analysis - VoxSight AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            height: auto;
+            overflow-y: auto;
+        }
+        .skill-gap-container {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+        .analysis-card {
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .analysis-section {
+            margin-bottom: 2rem;
+        }
+        .analysis-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        .skills-tag-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        .missing-skill {
+            background: rgba(239, 68, 68, 0.1) !important;
+            border-color: rgba(239, 68, 68, 0.3) !important;
+            color: #f87171 !important;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .role-highlight {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="skill-gap-container">
+        
+        <div id="loadingView" class="loader-container">
+            <div class="spinner"></div>
+            <h2>Analyzing Industry Gap</h2>
+            <p style="color: var(--text-muted);">Comparing your profile with market standards...</p>
+        </div>
+
+        <div id="resultsView" style="display: none;">
+            <p style="color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;">Analysis for Target Role</p>
+            <h1 id="targetRole" class="role-highlight">Software Engineer</h1>
+
+            <div class="analysis-card glass-panel">
+                <div class="analysis-section">
+                    <h3>Current Skills (from Resume)</h3>
+                    <div id="currentSkills" class="skills-tag-grid">
+                        <!-- Tags injected by JS -->
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3>Industry Requirements</h3>
+                    <div id="industryReqs" class="skills-tag-grid">
+                        <!-- Tags injected by JS -->
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3 style="color: #f87171;">Missing Skills (The Gap)</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted);">To be highly competitive for this role, you should consider learning:</p>
+                    <div id="missingSkills" class="skills-tag-grid">
+                        <!-- Tags injected by JS -->
+                    </div>
+                </div>
+
+                <div style="margin-top: 4rem; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 2rem;">
+                    <a href="/" class="back-home" style="margin-bottom: 0; font-size: 1rem; opacity: 0.7;">← Back to Interview</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/skill_gap.js"></script>
+</body>
+</html>

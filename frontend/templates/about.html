@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - VoxSight AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            height: auto;
+            overflow-y: auto;
+        }
+        .about-page-container {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            padding: 2rem;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .about-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        .about-intro {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .icon-box {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .header-with-logo {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .title-logo {
+            height: 3.5rem; /* Perfect match for 3rem title + line height */
+            width: auto;
+            filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.4));
+        }
+    </style>
+</head>
+<body>
+    <div class="about-page-container">
+        
+        <div class="header-with-logo">
+            <img src="/static/images/logo.png" alt="VoxSight Logo" class="title-logo">
+            <h1 class="about-title" style="margin-bottom: 0;">Revolutionizing Interview Preparation</h1>
+        </div>
+        <p class="about-intro">
+            VoxSight AI is a cutting-edge, multi-modal preparation system designed to bridge the gap between candidate potential and professional success. Using state-of-the-art AI, we provide a safe, private, and highly detailed environment for you to master your interviewing skills.
+        </p>
+
+
+        <div class="feature-grid">
+            <div class="feature-card glass-panel">
+                <div class="icon-box">📄</div>
+                <h3>Resume-Aware Intelligence</h3>
+                <p>Our Llama 3 powered engine analyzes your specific experience to generate tailored technical questions that actual recruiters would ask.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">✨</div>
+                <h3>STAR Method Evaluation</h3>
+                <p>The system specifically assesses your behavioral answers using the Situation, Task, Action, and Result (STAR) framework for professional clarity.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">🧠</div>
+                <h3>Real-time Reasoning</h3>
+                <p>Get instant feedback on technical accuracy and communication strategy. The AI follow-ups probe for "quantified impact" to ensure your answers are result-driven.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">👁️</div>
+                <h3>Eye Contact Tracker</h3>
+                <p>Using custom gaze-detection logic, the system monitors your eye contact with the camera to ensure you maintain professional engagement throughout the session.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">📸</div>
+                <h3>Visual Analytics</h3>
+                <p>Real-time posture and emotion tracking helps you project confidence. The AI identifies slouching or facial expressions that might impact the interviewer's perception.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">🔴</div>
+                <h3>Live Feedback Colors</h3>
+                <p>The sidebar metrics dynamically change (Green/Amber/Red) based on your performance, providing a clear visual loop to help you adjust your presence instantly.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">🎙️</div>
+                <h3>Voice & Speech Clarity</h3>
+                <p>Advanced speech processing measures fluency, identifies specific filler words (um, uh, like), and provides natural Text-to-Speech interactions.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">📊</div>
+                <h3>Data-Driven Metrics</h3>
+                <p>Our final reports average your performance across every turn to provide an accurate, non-generic technical and communication profile.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">🎯</div>
+                <h3>Skill Gap Analyzer</h3>
+                <p>Discover your competitive edge. Our dynamic analyzer compares your resume against industry benchmarks to identify exactly which skills you need next.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">🔐</div>
+                <h3>Privacy First</h3>
+                <p>Powered by local LLMs via Ollama, your resume and interview data never leave your machine, ensuring 100% data confidentiality and safety.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">💾</div>
+                <h3>Session Persistence</h3>
+                <p>Your progress is save automatically. The system remembers your resume, skills, and previous analysis so you can return to practice at any time.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="icon-box">⚙️</div>
+                <h3>System Control</h3>
+                <p>Manage your data with ease. Our integrated reset functionality allows you to wipe your session history and data with a single, secure click.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 5rem; text-align: center; border-top: 1px solid var(--border-color); padding-top: 3rem;">
+            <a href="/" class="back-home" style="margin-bottom: 0;">← Back to Interview</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-Cors==4.0.1
+PyPDF2==3.0.1
+deepface==0.0.90
+opencv-python==4.10.0.84
+gTTS==2.5.1
+requests==2.32.3
+ollama==0.2.1
+SpeechRecognition
+tf-keras
+mediapipe

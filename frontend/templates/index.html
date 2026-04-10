@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxSight AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- WebRTC WAV encoder workaround -->
+    <script src="https://cdn.webrtc-experiment.com/RecordRTC.js"></script>
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <a href="/about" class="logo" id="logoLink">
+                <img src="/static/images/logo.png" alt="VoxSight Logo" class="logo-img">
+                <h2>VoxSight AI</h2>
+            </a>
+
+            <div class="section">
+                <h3>Context</h3>
+                <div class="upload-area" id="resumeUploadBox">
+                    <p>Upload Resume (PDF)</p>
+                    <input type="file" id="resumeInput" accept=".pdf">
+                </div>
+                <div id="resumeStatus" class="status-text">Waiting...</div>
+            </div>
+
+            <div class="section">
+                <h3>Controls</h3>
+                <button id="startInterviewBtn" class="btn primary-btn" disabled>Start Interview</button>
+                <button id="endSessionBtn" class="btn danger-btn" style="display:none; margin-top: 0.5rem;">End
+                    Session</button>
+                <div class="mic-controls">
+                    <button id="recordingIndicator" class="btn secondary-btn" disabled>
+                        <span class="icon">🎙️</span> Standing By...
+                    </button>
+                </div>
+            </div>
+
+            <div class="section metrics-section">
+                <h3>Metrics</h3>
+                <div class="metric-card">
+                    <span class="metric-label">Emotion</span>
+                    <span class="metric-value" id="emotionVal">None</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Pose</span>
+                    <span class="metric-value indicator-good" id="poseVal">None</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Eye Contact</span>
+                    <span class="metric-value indicator-good" id="eyeVal">None</span>
+                </div>
+            </div>
+
+            <div class="section skill-gap-nav-section">
+                <button id="skillGapBtn" class="nav-btn" disabled>Skill Gap</button>
+            </div>
+
+            <div class="section status-section" style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <button id="resetSystemBtn" class="nav-btn secondary" style="color: #f87171; border-color: rgba(239, 68, 68, 0.2); font-size: 0.8rem;">Reset System</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="video-skills-container">
+                <div class="video-container glass-panel">
+                    <!-- Audio playback element -->
+                    <audio id="ttsPlayer" style="display:none;"></audio>
+                    <!-- Webcam Feed -->
+                    <video id="webcamVideo" autoplay playsinline></video>
+                    <div class="video-overlay" id="videoOverlay">All the best for the interview</div>
+                </div>
+
+                <div class="skills-panel glass-panel" id="skillsSection" style="display:none;">
+                    <h3>Technical Skills</h3>
+                    <div id="skillsList" class="skills-grid">
+                        <!-- Skills pills injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container glass-panel">
+                <div class="chat-header">
+                    <h3>Transcript</h3>
+                </div>
+                <div class="chat-split-view">
+                    <div class="chat-box" id="chatBox"></div>
+                    <div class="eval-panel" id="evalPanel">
+                        <h3>Real-time Evaluation</h3>
+                        <!-- Turn evaluations will be prepended here -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Results Dashboard Overlay -->
+    <div id="resultsDashboard" class="results-overlay" style="display: none;">
+        <div class="dashboard-content glass-panel">
+            <div class="dashboard-header">
+                <h2>Interview Performance Report</h2>
+                <button id="closeReportBtn" class="close-btn">&times;</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="chart-section">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+
+                <div class="scores-section">
+                    <h3>Detailed Breakdown</h3>
+                    <div id="progressBars">
+                        <!-- Bars injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Executive Summary</h3>
+                <p id="finalSummaryText">Analyzing your performance...</p>
+
+                <div class="growth-areas">
+                    <h3>Growth Highlights</h3>
+                    <ul id="growthList"></ul>
+                </div>
+
+                <div class="filler-metric">
+                    <span>Filler Words Used:</span>
+                    <span id="fillerCount" class="highlight-text">0</span>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="btn primary-btn" style="margin-top: 2rem;">Start New
+                Session</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="results-overlay"
+        style="display: none; flex-direction: column; text-align: center; justify-content: center;">
+        <div class="glass-panel"
+            style="padding: 3rem; max-width: 500px; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+            <div class="spinner"></div>
+            <h2>Generating Report</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.5;">The interview report is loading
+                please wait don't reload the page</p>
+        </div>
+    </div>
+
+    <script src="/static/js/evaluator.js"></script>
+    <script src="/static/js/chat_ui.js"></script>
+    <script src="/static/js/webcam_feed.js"></script>
+    <script src="/static/js/voice_io.js"></script>
+</body>
+
+</html>
